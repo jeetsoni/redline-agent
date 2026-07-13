@@ -68,7 +68,7 @@ pnpm dev                    # web on :5173, api on :8787
 ```
 
 - **No `.env` at all works**: in-memory MongoDB + the cached sample review.
-- Add `ANTHROPIC_API_KEY` (or `GOOGLE_GENERATIVE_AI_API_KEY` / `OPENAI_API_KEY`) to enable live reviews of your own documents.
+- Add `AI_GATEWAY_API_KEY` (Vercel AI Gateway — one key, any `provider/model` id, default `openai/gpt-4.1-mini`) or a direct `ANTHROPIC_API_KEY` / `GOOGLE_GENERATIVE_AI_API_KEY` / `OPENAI_API_KEY` to enable live reviews; pick a specific model with `LLM_MODEL`.
 - Set `MONGODB_URI` to use a real database (required in production).
 
 ```bash

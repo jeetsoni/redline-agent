@@ -174,17 +174,26 @@ Hard constraints:
 - When editing: keep the clause number and heading exactly as written, change only what the rules require, and keep the revision in the same drafting style. Prefer the rule's Requirement; use its Fallback only when the requirement cannot fit the clause structure.
 - Be conservative and precise. Lawyers will accept or reject each change in Word.`;
 
+/** Reasoning models (o-series, gpt-5 family) reject non-default temperature. */
+function supportsTemperature(modelId: string): boolean {
+  return !/(^|\/)(o[134](-|$)|gpt-5)/i.test(modelId);
+}
+
 export class AiSdkReviewModel implements ReviewModel {
+  private readonly temperature: number | undefined;
+
   constructor(
     private readonly languageModel: LanguageModel,
     public readonly modelId: string
-  ) {}
+  ) {
+    this.temperature = supportsTemperature(modelId) ? 0.2 : undefined;
+  }
 
   async reviewClause(clause: Clause, context: ReviewContext): Promise<ClauseReviewDraft> {
     const { object } = await generateObject({
       model: this.languageModel,
       schema: clauseReviewOutput,
-      temperature: 0.2,
+      temperature: this.temperature,
       system: REVIEW_SYSTEM,
       prompt: [
         renderPlaybook(context.playbook),
@@ -212,7 +221,7 @@ export class AiSdkReviewModel implements ReviewModel {
     const { object } = await generateObject({
       model: this.languageModel,
       schema: gapOutput,
-      temperature: 0.2,
+      temperature: this.temperature,
       system:
         "You audit a contract for missing required provisions. A requirement is missing only when no clause in the contract satisfies it. Cite requirements by their exact ids; never invent ids. Suggested clause text must be self-contained and match the contract's drafting style.",
       prompt: [
