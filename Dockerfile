@@ -1,5 +1,7 @@
 FROM node:22-alpine AS build
 WORKDIR /app
+# Dev-only dependency; never pull the mongod binary inside an image build.
+ENV MONGOMS_DISABLE_POSTINSTALL=1
 RUN corepack enable
 COPY package.json pnpm-workspace.yaml pnpm-lock.yaml ./
 COPY server/package.json server/
