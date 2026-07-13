@@ -1,0 +1,19 @@
+{
+  "name": "redline-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Rulebook-driven contract review agent — clause-by-clause AI review grounded in your playbook, with native Word tracked-changes output and built-in grounding evals.",
+  "scripts": {
+    "dev": "concurrently -n server,web -c blue,magenta \"pnpm --filter @redline/server dev\" \"pnpm --filter @redline/web dev\"",
+    "build": "pnpm --filter @redline/web build && pnpm --filter @redline/server build",
+    "start": "pnpm --filter @redline/server start",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  },
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f6f1e7;
+  --color-paper-2: #efe8da;
+  --color-surface: #fffdf8;
+  --color-ink: #211d16;
+  --color-ink-2: #5c5546;
+  --color-ink-3: #8a8271;
+  --color-line: #ddd3bf;
+  --color-line-2: #cabfa6;
+
+  --color-red: #b3361e;
+  --color-red-dark: #8e2312;
+  --color-red-soft: #f6e3dd;
+
+  --color-add: #17509e;
+  --color-add-soft: #e3ebf7;
+  --color-del: #b3361e;
+  --color-del-soft: #f6e3dd;
+
+  --color-risk-critical: #7e1a0e;
+  --color-risk-high: #a34811;
+  --color-risk-medium: #8a6a0a;
+  --color-risk-low: #6c6653;
+  --color-risk-none: #3f7a52;
+  --color-good: #3f7a52;
+  --color-good-soft: #e2efe5;
+  --color-warn: #8a6a0a;
+  --color-warn-soft: #f5edd2;
+
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-body: "Newsreader", "Georgia", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+html {
+  background: var(--color-paper);
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Paper grain */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.05'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: var(--color-red);
+  color: var(--color-surface);
+}
+
+/* Wordmark strike animation */
+@keyframes strike {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.wordmark-strike::after {
+  content: "";
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  top: 54%;
+  height: 2px;
+  background: var(--color-red);
+  transform-origin: left center;
+  animation: strike 0.7s cubic-bezier(0.77, 0, 0.18, 1) 0.35s both;
+}
+
+/* Streamed clause reveal */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.rise-in {
+  animation: rise-in 0.4s ease-out both;
+}
+
+/* Skeleton shimmer while a clause is being reviewed */
+@keyframes shimmer {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--color-paper-2) 25%,
+    var(--color-line) 50%,
+    var(--color-paper-2) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+/* Redline diff marks */
+.diff-del {
+  color: var(--color-del);
+  background: var(--color-del-soft);
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+  border-radius: 2px;
+  padding: 0 1px;
+}
+.diff-add {
+  color: var(--color-add);
+  background: var(--color-add-soft);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+/* Double rule — legal document header flourish */
+.double-rule {
+  border-top: 2px solid var(--color-ink);
+  position: relative;
+}
+.double-rule::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--color-ink);
+}
+
+/* Thin scrollbars that fit the paper theme */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-2) transparent;
+}
