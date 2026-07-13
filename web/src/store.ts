@@ -64,6 +64,10 @@ export const useApp = create<AppState>((set, get) => ({
     try {
       const boot = await api.bootstrap();
       set({ boot, phase: "landing" });
+      // Deep link: /?sample=1 jumps straight into the sample review.
+      if (new URLSearchParams(window.location.search).get("sample")) {
+        void get().loadSample();
+      }
     } catch (error) {
       set({ bootError: error instanceof Error ? error.message : String(error) });
     }
