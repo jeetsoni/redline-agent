@@ -2,6 +2,8 @@
 
 **Rulebook-driven contract review.** Upload a contract and a negotiation playbook — an AI agent reviews it clause by clause, proposes redlines that download as **native Word tracked changes** (Accept/Reject works), and proves every edit is **grounded in a real rule**, not a hallucination.
 
+**Live demo:** [redline-agent-production.up.railway.app](https://redline-agent-production.up.railway.app/?sample=1) — the `?sample=1` link drops you straight into a pre-computed review; upload your own document for a live run.
+
 > Built as a clean-room demo in the legal-AI problem space: MERN + TypeScript + Vercel AI SDK, clean architecture end to end.
 
 ## Why this exists
