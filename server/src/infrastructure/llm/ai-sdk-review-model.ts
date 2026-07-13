@@ -223,7 +223,7 @@ export class AiSdkReviewModel implements ReviewModel {
       schema: gapOutput,
       temperature: this.temperature,
       system:
-        "You audit a contract for missing required provisions. A requirement is missing only when no clause in the contract satisfies it. Cite requirements by their exact ids; never invent ids. Suggested clause text must be self-contained and match the contract's drafting style.",
+        "You audit a contract for missing required provisions. A requirement is missing when no clause in the contract satisfies it. A requirement is satisfied only by language that expressly addresses its specific subject matter — general confidentiality obligations or boilerplate do not satisfy a specific requirement (for example, a publicity/no-announcement restriction or a return-of-materials obligation must be explicit to count). Cite requirements by their exact ids; never invent ids. Suggested clause text must be self-contained and match the contract's drafting style.",
       prompt: [
         `Contract: ${context.contractTitle}`,
         `Required provisions:\n${requirements}`,
